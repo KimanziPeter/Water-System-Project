@@ -32,3 +32,50 @@ function showPosition(position) {
     document.getElementById("latitude").value = position.coords.latitude;
     document.getElementById("longitude").value = position.coords.longitude;
 }
+async function submitData2() {
+    const csrfToken = document.querySelector('[name="csrfmiddlewaretoken"]').value;
+    const formData = {
+        fullname: document.getElementById("fullname").value,
+        username: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        phone: document.getElementById("phone").value,
+        village: document.getElementById("village").value,
+        role: document.getElementById("role").value
+    };
+    const response = await fetch("/api/register/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrfToken
+        },
+        body: JSON.stringify(formData)
+    });
+    const result = await response.json();
+    if (response.ok) {
+        alert("Registration successful!");
+        window.location.href = "/login/"; // Expected Url Redirect after successful registration
+    } else {
+        alert("Registration failed: " + result.error);
+    }
+}
+async function submitData4() {
+    const csrfToken = document.querySelector('[name="csrfmiddlewaretoken"]').value;
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+    const response = await fetch("/api/login/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrfToken
+        },
+        body: JSON.stringify({ email, password })
+    });
+    const result = await response.json();
+    if (response.ok) {
+        alert(result.username + ", Welcome back to the Kilifi Water Point System!");
+        window.location.href = "/dashboard/"; // Expected Url Redirect to dashboard page after successful login
+    } else {
+        alert("Login failed: " + result.error);
+    }
+}
