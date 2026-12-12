@@ -79,3 +79,36 @@ async function submitData4() {
         alert("Login failed: " + result.error);
     }
 }
+async function submitData3() {
+    const csrfToken = document.querySelector('[name="csrfmiddlewaretoken"]').value;
+    const selectedIssue = document.querySelector('input[name="issue"]:checked');
+    if (!selectedIssue) {
+        alert("Please select an issue.");
+        return;
+    }
+    const formData = new FormData(document.getElementById("reportForm"));
+    formData.append("username", document.getElementById("username").value);
+    formData.append("phone", document.getElementById("phone").value);
+    formData.append("issue", selectedIssue.value);
+    formData.append("location", document.getElementById("location").value);
+    formData.append("latitude", document.getElementById("latitude").value);
+    formData.append("longitude", document.getElementById("longitude").value);
+    const evidenceInput = document.getElementById("evidence");
+    if (evidenceInput.files.length > 0) {
+        formData.append("evidence", evidenceInput.files[0]);
+    }
+    const response = await fetch("{% url 'submit-report_api' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": csrfToken
+        },
+        body: formData
+    });
+    const result = await response.json();
+    if (response.ok) {
+        alert("Report submitted successfully!");
+        document.getElementById("reportForm").reset();
+    } else {
+        alert("Report submission failed: " + result.error);
+    }
+}

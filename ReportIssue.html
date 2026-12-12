@@ -22,19 +22,19 @@
     </nav>
     <h2 id="tittle">KILIFI WATER POINT SYSTEM</h2>
 
-    <form action="login.html" method="post"><br>
+    <form id="reportForm" action="login.html" method="post"><br> {% csrf_token %}
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required><br><br>
         <label for="phone">Phone Number:</label>
         <input type="tel" id="phone" name="phone" required><br><br>
         <label for="issue">Issue Description:</label><br><br>
-        <input type="radio" id="issue" name="issue" required>
+        <input type="radio" id="issue" name="issue" value="broken water point" required>
         <label for="issue">Broken Water Point</label><br><br>
-        <input type="radio" id="issue" name="issue" required>
+        <input type="radio" id="issue" name="issue" value="water leakage" required>
         <label for="issue">Water Leakage</label><br><br>
-        <input type="radio" id="issue" name="issue" required>
+        <input type="radio" id="issue" name="issue" value="water shortage" required>
         <label for="issue">Water Shortage</label><br><br>
-        <input type="radio" id="issue" name="issue" required>
+        <input type="radio" id="issue" name="issue" value="other" required>
         <label for="issue">Other
             <ul>
                 <li>Water Quality</li>
@@ -45,7 +45,7 @@
         <label for="location">Location:</label>
         <input type="text" id="location" name="location" required><br><br>
         <label for="evidence">Proof of Evidence:</label>
-        <input type="file" accept="image/*, video/*"><br><br>
+        <input type="file" id="evidence" name="evidence" accept="image/*, video/*"><br><br>
         <div id="map" style="width: 100%; height: 400px;">
             <label for="location">Live Location:</label><br><br>
             <button type="button" onclick="getLocation()">Get Current Location</button><br><br>
